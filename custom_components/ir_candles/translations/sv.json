@@ -45,6 +45,27 @@
       "timer_8h": {
         "name": "Timer 8H"
       }
+    },
+    "event": {
+      "received_command": {
+        "name": "Mottaget kommando",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "brightness_down": "Ljusstyrka ner",
+              "brightness_up": "Ljusstyrka upp",
+              "off": "Av",
+              "on": "På",
+              "timer_2h": "Timer 2 tim",
+              "timer_4h": "Timer 4 tim",
+              "timer_6h": "Timer 6 tim",
+              "timer_8h": "Timer 8 tim",
+              "flickering": "Fladdrande",
+              "steady": "Stabil"
+            }
+          }
+        }
+      }
     }
   },
   "selector": {

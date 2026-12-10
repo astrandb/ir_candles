@@ -45,6 +45,27 @@
       "timer_8h": {
         "name": "Timer 8H"
       }
+    },
+    "event": {
+      "received_command": {
+        "name": "Received command",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "brightness_down": "Brightness down",
+              "brightness_up": "Brightness up",
+              "off": "Off",
+              "on": "On",
+              "timer_2h": "Timer 2 h",
+              "timer_4h": "Timer 4 h",
+              "timer_6h": "Timer 6 h",
+              "timer_8h": "Timer 8 h",
+              "flickering": "Flickering",
+              "steady": "Steady"
+            }
+          }
+        }
+      }
     }
   },
   "selector": {

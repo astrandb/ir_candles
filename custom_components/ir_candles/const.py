@@ -10,6 +10,7 @@ _LOGGER = logging.getLogger(__name__)
 DOMAIN = "ir_candles"
 
 CONF_INFRARED_ENTITY_ID = "infrared_entity_id"
+CONF_INFRARED_RECEIVER_ENTITY_ID = "infrared_receiver_entity_id"
 CONF_REMOTE_MODEL = "remote_model"
 
 _BRIGHTNESS_NEC_ADDRESS = 0x00  # Extended NEC — no address parity 08B7
