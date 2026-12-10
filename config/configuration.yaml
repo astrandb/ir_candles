@@ -11,4 +11,8 @@ logger:
   logs:
     custom_components.ir_candles: debug
 
+automation: !include automations.yaml
+# script: !include scripts.yaml
+# scene: !include scenes.yaml
+
 isal:
