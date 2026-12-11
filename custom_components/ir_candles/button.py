@@ -13,7 +13,6 @@ from .const import (
     CONF_INFRARED_ENTITY_ID,
     CONF_REMOTE_MODEL,
     REMOTES,
-    IRCandlesCode,
 )
 from .entity import IRCandlesEntity
 
