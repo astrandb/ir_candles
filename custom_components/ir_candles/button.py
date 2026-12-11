@@ -97,17 +97,7 @@ async def async_setup_entry(
     async_add_entities(
         IRCandlesButton(entry, infrared_entity_id, description)
         for description in BUTTON_DESCRIPTIONS
-        if any(
-            description.key in button
-            for button in REMOTES[entry.data[CONF_REMOTE_MODEL]]["buttons"]
-        )
-        and (
-            (
-                REMOTES[entry.data[CONF_REMOTE_MODEL]]["dimmable"]
-                and description.dimmable
-            )
-            or (not description.dimmable)
-        )
+        if description.key in REMOTES[entry.data[CONF_REMOTE_MODEL]]["buttons"]
     )
 
 
