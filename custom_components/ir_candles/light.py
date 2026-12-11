@@ -48,6 +48,7 @@ class IRCandlesLight(IRCandlesEntity, LightEntity, RestoreEntity):
         """Initialize the light entity."""
         super().__init__(entry, infrared_entity_id, unique_id_suffix="light")
         self._attr_color_mode = ColorMode.ONOFF
+        self._attr_supported_color_modes = {ColorMode.ONOFF}
         self._attr_is_on = False
 
     async def async_added_to_hass(self) -> None:
