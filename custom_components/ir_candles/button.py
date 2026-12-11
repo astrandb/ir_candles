@@ -50,10 +50,22 @@ BUTTON_DESCRIPTIONS: tuple[IRCandlesButtonDescription, ...] = (
         command_code=IRCandlesCode.FLICKERING,
     ),
     IRCandlesButtonDescription(
+        key="flickering_10",
+        translation_key="flickering",
+        icon="mdi:lightbulb-on-outline",
+        command_code=IRCandlesCode.FLICKERING_10,
+    ),
+    IRCandlesButtonDescription(
         key="steady",
         translation_key="steady",
         icon="mdi:lightbulb-outline",
         command_code=IRCandlesCode.STEADY,
+    ),
+    IRCandlesButtonDescription(
+        key="steady_10",
+        translation_key="steady",
+        icon="mdi:lightbulb-outline",
+        command_code=IRCandlesCode.STEADY_10,
     ),
     IRCandlesButtonDescription(
         key="timer_2h",
@@ -66,6 +78,12 @@ BUTTON_DESCRIPTIONS: tuple[IRCandlesButtonDescription, ...] = (
         translation_key="timer_4h",
         icon="mdi:timer-outline",
         command_code=IRCandlesCode.TIMER_4H,
+    ),
+    IRCandlesButtonDescription(
+        key="timer_4h_10",
+        translation_key="timer_4h",
+        icon="mdi:timer-outline",
+        command_code=IRCandlesCode.TIMER_4H_10,
     ),
     IRCandlesButtonDescription(
         key="timer_6h",
@@ -107,7 +125,7 @@ async def async_setup_entry(
 
 
 class IRCandlesButton(IRCandlesEntity, ButtonEntity):
-    """IR Candles timer button entity."""
+    """IR Candles button entity."""
 
     entity_description: IRCandlesButtonDescription
 
@@ -120,7 +138,10 @@ class IRCandlesButton(IRCandlesEntity, ButtonEntity):
         """Initialize the button entity."""
         super().__init__(entry, infrared_entity_id, unique_id_suffix=description.key)
         self.entity_description = description
+        self.remote_model = entry.data[CONF_REMOTE_MODEL]
 
     async def async_press(self) -> None:
-        """Send the timer IR command."""
-        await self._send_command(self.entity_description.command_code)
+        """Send the IR command for this button."""
+        await self._send_command(
+            REMOTES[self.remote_model]["buttons"][self.entity_description.key]
+        )
