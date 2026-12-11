@@ -6,6 +6,7 @@
     "@astrandb"
   ],
   "config_flow": true,
+  "connectivity": ["infrared"],
   "dependencies": ["infrared"],
   "documentation": "https://github.com/astrandb/ir_candles",
   "integration_type": "device",
