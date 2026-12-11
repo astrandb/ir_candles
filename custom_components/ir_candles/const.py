@@ -25,7 +25,8 @@ class IRCandlesCode(IntEnum):
     STEADY = 0x12
     STEADY_10 = 0x0E
     TIMER_2H = 0x04
-    TIMER_4H = 0x08
+    TIMER_4H = 0x06
+    TIMER_4H_10 = 0x08
     TIMER_6H = 0x08
     TIMER_8H = 0x0A
     BRIGHTNESS_UP = 0x12
@@ -41,35 +42,35 @@ class IRCandlesCode(IntEnum):
 
 REMOTES = {
     "six_buttons": {
-        "buttons": [
-            {"timer_4h": IRCandlesCode.TIMER_4H},
-            {"timer_8h": IRCandlesCode.TIMER_8H},
-            {"flickering": IRCandlesCode.FLICKERING},
-            {"steady": IRCandlesCode.STEADY},
-        ],
+        "buttons": {
+            "timer_4h": IRCandlesCode.TIMER_4H,
+            "timer_8h": IRCandlesCode.TIMER_8H,
+            "flickering": IRCandlesCode.FLICKERING,
+            "steady": IRCandlesCode.STEADY,
+        },
         "dimmable": False,
-        "light": [
-            {"on": IRCandlesCode.ON},
-            {"off": IRCandlesCode.OFF},
-        ],
+        "light": {
+            "on": IRCandlesCode.ON,
+            "off": IRCandlesCode.OFF,
+        },
     },
     "ten_buttons_rusta": {
-        "buttons": [
-            {"timer_2h": IRCandlesCode.TIMER_2H},
-            {"timer_4h": IRCandlesCode.TIMER_4H},
-            {"timer_6h": IRCandlesCode.TIMER_6H},
-            {"timer_8h": IRCandlesCode.TIMER_8H},
-            {"flickering": IRCandlesCode.FLICKERING_10},
-            {"steady": IRCandlesCode.STEADY_10},
-            {"brightness_up": IRCandlesCode.BRIGHTNESS_UP},
-            {"brightness_down": IRCandlesCode.BRIGHTNESS_DOWN},
-        ],
+        "buttons": {
+            "timer_2h": IRCandlesCode.TIMER_2H,
+            "timer_4h_10": IRCandlesCode.TIMER_4H_10,
+            "timer_6h": IRCandlesCode.TIMER_6H,
+            "timer_8h": IRCandlesCode.TIMER_8H,
+            "flickering_10": IRCandlesCode.FLICKERING_10,
+            "steady_10": IRCandlesCode.STEADY_10,
+            "brightness_up": IRCandlesCode.BRIGHTNESS_UP,
+            "brightness_down": IRCandlesCode.BRIGHTNESS_DOWN,
+        },
         "dimmable": True,
-        "light": [
-            {"on": IRCandlesCode.ON},
-            {"off": IRCandlesCode.OFF},
-            {"brightness_up": IRCandlesCode.BRIGHTNESS_UP},
-            {"brightness_down": IRCandlesCode.BRIGHTNESS_DOWN},
-        ],
+        "light": {
+            "on": IRCandlesCode.ON,
+            "off": IRCandlesCode.OFF,
+            "brightness_up": IRCandlesCode.BRIGHTNESS_UP,
+            "brightness_down": IRCandlesCode.BRIGHTNESS_DOWN,
+        },
     },
 }

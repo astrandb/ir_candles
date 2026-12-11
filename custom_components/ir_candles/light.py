@@ -16,7 +16,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.restore_state import RestoreEntity
 
-from .const import CONF_INFRARED_ENTITY_ID, IRCandlesCode
+from .const import CONF_INFRARED_ENTITY_ID, CONF_REMOTE_MODEL, REMOTES, IRCandlesCode
 from .entity import IRCandlesEntity
 
 PARALLEL_UPDATES = 1
@@ -30,7 +30,11 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up IR Candles light from a config entry."""
-    async_add_entities([IRCandlesDim(entry, entry.data[CONF_INFRARED_ENTITY_ID])])
+    async_add_entities(
+        [IRCandlesDim(entry, entry.data[CONF_INFRARED_ENTITY_ID])]
+    ) if REMOTES[entry.data[CONF_REMOTE_MODEL]]["dimmable"] else async_add_entities(
+        [IRCandlesLight(entry, entry.data[CONF_INFRARED_ENTITY_ID])]
+    )
 
 
 class IRCandlesLight(IRCandlesEntity, LightEntity, RestoreEntity):
@@ -44,6 +48,7 @@ class IRCandlesLight(IRCandlesEntity, LightEntity, RestoreEntity):
         """Initialize the light entity."""
         super().__init__(entry, infrared_entity_id, unique_id_suffix="light")
         self._attr_color_mode = ColorMode.ONOFF
+        self._attr_supported_color_modes = {ColorMode.ONOFF}
         self._attr_is_on = False
 
     async def async_added_to_hass(self) -> None:
