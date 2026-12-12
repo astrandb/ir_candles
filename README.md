@@ -4,7 +4,7 @@
 
 This integration exposes LED candles with an IR blaster. It works with all IR emitters (e.g. Broadlink, ESP Home, etc) that are registered in Home Assistant. The codes emitted are reverse engineered from physical remote controls.
 
-Note that the installation supports multiple blasters, but there is a fair chance that different remotes use overlapping code maps that can cause some chaos if you have different brands in one room.
+Note that the installation supports multiple blasters, and there is a fair chance that different remotes use overlapping code maps that can cause some chaos if you have different brands in one room. For example, the 4H button on one brand of remote may send same IR code as the 6H button on another brand. Test carefully when using candles from different brands in the same room and don't use buttons with overlapping codes. The same caution applies to the physical remotes as to this integration.
 
 Please also note that as the IR protocol is one-way transmit only, there is no possibility for the integration to know if the candle is on or off. However, best effort is used to keep track of assumed state.
 

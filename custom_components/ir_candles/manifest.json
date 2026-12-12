@@ -6,10 +6,11 @@
     "@astrandb"
   ],
   "config_flow": true,
+  "connectivity": ["infrared"],
   "dependencies": ["infrared"],
   "documentation": "https://github.com/astrandb/ir_candles",
   "integration_type": "device",
   "iot_class": "assumed_state",
   "issue_tracker": "https://github.com/astrandb/ir_candles/issues",
-  "version": "2026.11.1"
+  "version": "2026.12.0"
 }

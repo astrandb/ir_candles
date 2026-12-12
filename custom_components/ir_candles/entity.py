@@ -12,7 +12,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.event import async_track_state_change_event
 
-from .const import DOMAIN, IRCandlesCode
+from .const import CONF_REMOTE_MODEL, DOMAIN, IRCandlesCode
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -36,6 +36,7 @@ class IRCandlesEntity(Entity):
             identifiers={(DOMAIN, entry.entry_id)},
             name=entry.title,
             manufacturer="IR Candles",
+            model=entry.data[CONF_REMOTE_MODEL],
         )
 
     async def async_added_to_hass(self) -> None:
