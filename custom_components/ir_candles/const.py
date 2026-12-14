@@ -25,8 +25,8 @@ class IRCandlesCode(IntEnum):
     STEADY = 0x12
     STEADY_10 = 0x0E
     TIMER_2H = 0x04
-    TIMER_4H = 0x06
-    TIMER_4H_10 = 0x08
+    TIMER_4H = 0x08
+    TIMER_4H_10 = 0x06
     TIMER_6H = 0x08
     TIMER_8H = 0x0A
     BRIGHTNESS_UP = 0x12
@@ -62,15 +62,15 @@ REMOTES = {
             "timer_8h": IRCandlesCode.TIMER_8H,
             "flickering_10": IRCandlesCode.FLICKERING_10,
             "steady_10": IRCandlesCode.STEADY_10,
-            "brightness_up": IRCandlesCode.BRIGHTNESS_UP,
             "brightness_down": IRCandlesCode.BRIGHTNESS_DOWN,
+            "brightness_up": IRCandlesCode.BRIGHTNESS_UP,
         },
         "dimmable": True,
         "light": {
             "on": IRCandlesCode.ON,
             "off": IRCandlesCode.OFF,
-            "brightness_up": IRCandlesCode.BRIGHTNESS_UP,
             "brightness_down": IRCandlesCode.BRIGHTNESS_DOWN,
+            "brightness_up": IRCandlesCode.BRIGHTNESS_UP,
         },
     },
 }
