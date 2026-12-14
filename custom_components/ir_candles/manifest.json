@@ -2,9 +2,7 @@
   "domain": "ir_candles",
   "name": "IR Candles",
   "categories": ["lighting.bulbs_lamps"],
-  "codeowners": [
-    "@astrandb"
-  ],
+  "codeowners": ["@astrandb"],
   "config_flow": true,
   "connectivity": ["infrared"],
   "dependencies": ["infrared"],
@@ -12,5 +10,5 @@
   "integration_type": "device",
   "iot_class": "assumed_state",
   "issue_tracker": "https://github.com/astrandb/ir_candles/issues",
-  "version": "2026.12.0"
+  "version": "2026.12.1"
 }
