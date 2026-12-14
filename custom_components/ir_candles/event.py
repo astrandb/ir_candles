@@ -13,7 +13,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from infrared_protocols.commands.nec import NECCommand
 
-from .const import CONF_INFRARED_RECEIVER_ENTITY_ID
+from .const import CONF_INFRARED_RECEIVER_ENTITY_ID, REMOTES
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -39,7 +39,7 @@ async def async_setup_entry(
     """Set up IR Candles event entity from config entry."""
     if not (receiver_entity_id := entry.data.get(CONF_INFRARED_RECEIVER_ENTITY_ID)):
         return
-    async_add_entities([IrReceivedCommandEvent(entry.entry_id, receiver_entity_id)])
+    async_add_entities([IrReceivedCommandEvent(entry, receiver_entity_id)])
 
 
 class IrReceivedCommandEvent(InfraredReceiverConsumerEntity, EventEntity):
@@ -49,11 +49,17 @@ class IrReceivedCommandEvent(InfraredReceiverConsumerEntity, EventEntity):
     _attr_translation_key = "received_command"
     _attr_device_class = EventDeviceClass.BUTTON
 
-    def __init__(self, entry_id: str, receiver_entity_id: str) -> None:
+    def __init__(self, entry: ConfigEntry, receiver_entity_id: str) -> None:
         """Initialize the event entity."""
-        self._attr_unique_id = f"{entry_id}_remote"
-        self._attr_event_types = [e.name.lower() for e in IrCommand]
+        self.config_entry = entry
+        self._attr_unique_id = f"{entry.entry_id}_remote"
+        self._attr_event_types = [
+            *list(REMOTES[self.config_entry.data["remote_model"]]["buttons"]),
+            "on",
+            "off",
+        ]
         self._infrared_receiver_entity_id = receiver_entity_id
+        self.ir_address = REMOTES[self.config_entry.data["remote_model"]]["address"]
 
     @callback
     def _handle_signal(self, signal: InfraredReceivedSignal) -> bool:
@@ -67,7 +73,7 @@ class IrReceivedCommandEvent(InfraredReceiverConsumerEntity, EventEntity):
             command.address,
             command.command,
         )
-        if command.address != MY_IR_ADDRESS:
+        if command.address != self.ir_address:
             return False
 
         try:

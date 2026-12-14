@@ -72,7 +72,8 @@
     "remote_model": {
       "options": {
         "six_buttons": "Six buttons",
-        "ten_buttons_rusta": "Ten buttons (Rusta)"
+        "ten_buttons_rusta": "Ten buttons (Rusta)",
+        "ten_buttons_b708": "Ten buttons (B708)"
       }
     }
   }
