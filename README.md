@@ -13,7 +13,7 @@ Please also note that as the IR protocol is one-way transmit only, there is no p
 ### Preferred download method
 
 - Install your IR blaster first.
-- Use Marketplace in Home Assistant, add this repo as a custom repository (Add from link button) and install "IR Candles" integration.
+- Search for IR Candles in Marketplace in Home Assistant. Open the integration page and press Install.
 
 ### Manual download method
 
