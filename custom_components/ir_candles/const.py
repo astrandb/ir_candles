@@ -73,4 +73,24 @@ REMOTES = {
             "brightness_up": IRCandlesCode.BRIGHTNESS_UP,
         },
     },
+    "ten_buttons_b708": {
+        "address": 0xB708,
+        "buttons": {
+            "timer_2h": IRCandlesCode.TIMER_2H,
+            "timer_4h_10": IRCandlesCode.TIMER_4H_10,
+            "timer_6h": IRCandlesCode.TIMER_6H,
+            "timer_8h": IRCandlesCode.TIMER_8H,
+            "flickering_10": IRCandlesCode.FLICKERING_10,
+            "steady_10": IRCandlesCode.STEADY_10,
+            "brightness_down": IRCandlesCode.BRIGHTNESS_DOWN,
+            "brightness_up": IRCandlesCode.BRIGHTNESS_UP,
+        },
+        "dimmable": True,
+        "light": {
+            "on": IRCandlesCode.ON,
+            "off": IRCandlesCode.OFF,
+            "brightness_down": IRCandlesCode.BRIGHTNESS_DOWN,
+            "brightness_up": IRCandlesCode.BRIGHTNESS_UP,
+        },
+    },
 }
