@@ -11,8 +11,9 @@ from homeassistant.core import Event, EventStateChangedData, callback
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.event import async_track_state_change_event
+from infrared_protocols.commands.nec import NECCommand
 
-from .const import CONF_REMOTE_MODEL, DOMAIN, IRCandlesCode
+from .const import CONF_REMOTE_MODEL, DOMAIN, REMOTES, IRCandlesCode
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -22,6 +23,7 @@ class IRCandlesEntity(Entity):
 
     _attr_has_entity_name = True
     _attr_should_poll = False
+    entry: ConfigEntry
 
     def __init__(
         self,
@@ -36,8 +38,9 @@ class IRCandlesEntity(Entity):
             identifiers={(DOMAIN, entry.entry_id)},
             name=entry.title,
             manufacturer="IR Candles",
-            model=entry.data[CONF_REMOTE_MODEL],
+            model=entry.data[CONF_REMOTE_MODEL].replace("_", " ").title(),
         )
+        self.entry = entry
 
     async def async_added_to_hass(self) -> None:
         """Subscribe to infrared emitter state changes."""
@@ -72,6 +75,9 @@ class IRCandlesEntity(Entity):
         await async_send_command(
             self.hass,
             self._infrared_entity_id,
-            code.to_command(),
+            NECCommand(
+                address=REMOTES[self.entry.data[CONF_REMOTE_MODEL]]["address"],
+                command=code,
+            ),
             context=self._context,
         )
