@@ -6,10 +6,12 @@
         "description": "Select the infrared emitter entity to use for controlling the IR Candles.",
         "data": {
           "infrared_entity_id": "Infrared emitter",
+          "infrared_receiver_entity_id": "Infrared receiver",
           "remote_model": "Remote model"
         },
         "data_description": {
           "infrared_entity_id": "The infrared transmitter entity (e.g. a BroadLink or ESPHome device registered with the infrared integration).",
+          "infrared_receiver_entity_id": "The infrared receiver entity (e.g. a Shelly or ESPHome device registered with the infrared integration).",
           "remote_model": "The remote control model to use for the IR Candles."
         }
       }
@@ -44,6 +46,27 @@
       },
       "timer_8h": {
         "name": "Timer 8H"
+      }
+    },
+    "event": {
+      "received_command": {
+        "name": "Received command",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "brightness_down": "Brightness down",
+              "brightness_up": "Brightness up",
+              "off": "Off",
+              "on": "On",
+              "timer_2h": "Timer 2 h",
+              "timer_4h": "Timer 4 h",
+              "timer_6h": "Timer 6 h",
+              "timer_8h": "Timer 8 h",
+              "flickering": "Flickering",
+              "steady": "Steady"
+            }
+          }
+        }
       }
     },
     "light": {

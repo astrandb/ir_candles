@@ -12,3 +12,5 @@ logger:
     custom_components.ir_candles: debug
 
 isal:
+
+automation: !include automations.yaml
