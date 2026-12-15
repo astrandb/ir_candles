@@ -45,6 +45,18 @@
       "timer_8h": {
         "name": "Timer 8H"
       }
+    },
+    "light": {
+      "candle": {
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "flickering": "Stearinljus",
+              "steady": "Stabilt ljus"
+            }
+          }
+        }
+      }
     }
   },
   "selector": {

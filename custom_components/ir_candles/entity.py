@@ -41,6 +41,7 @@ class IRCandlesEntity(Entity):
             model=entry.data[CONF_REMOTE_MODEL].replace("_", " ").title(),
         )
         self.entry = entry
+        self.remote_model = entry.data[CONF_REMOTE_MODEL]
 
     async def async_added_to_hass(self) -> None:
         """Subscribe to infrared emitter state changes."""
@@ -76,7 +77,7 @@ class IRCandlesEntity(Entity):
             self.hass,
             self._infrared_entity_id,
             NECCommand(
-                address=REMOTES[self.entry.data[CONF_REMOTE_MODEL]]["address"],
+                address=REMOTES[self.remote_model]["address"],
                 command=code,
             ),
             context=self._context,
