@@ -5,10 +5,11 @@ from __future__ import annotations
 from typing import Any
 
 from homeassistant.components.light import (
-    ATTR_BRIGHTNESS,
-    ATTR_BRIGHTNESS_STEP_PCT,
+    EFFECT_OFF,
     ColorMode,
     LightEntity,
+    LightEntityFeature,
+    LightServiceArgument,
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import STATE_ON
@@ -41,7 +42,8 @@ class IRCandlesLight(IRCandlesEntity, LightEntity, RestoreEntity):
     """IR Candles candle — base entity for light."""
 
     _attr_assumed_state = True
-    _attr_icon = "mdi:candle"
+    _attr_supported_features = LightEntityFeature.EFFECT
+    _attr_translation_key = "candle"
     _attr_name = None
 
     def __init__(self, entry: ConfigEntry, infrared_entity_id: str) -> None:
@@ -49,6 +51,8 @@ class IRCandlesLight(IRCandlesEntity, LightEntity, RestoreEntity):
         super().__init__(entry, infrared_entity_id, unique_id_suffix="light")
         self._attr_color_mode = ColorMode.ONOFF
         self._attr_supported_color_modes = {ColorMode.ONOFF}
+        self._attr_effect_list: list[str] = ["flickering", "steady"]
+        self._attr_effect = EFFECT_OFF
         self._attr_is_on = False
 
     async def async_added_to_hass(self) -> None:
@@ -61,6 +65,10 @@ class IRCandlesLight(IRCandlesEntity, LightEntity, RestoreEntity):
         """Turn on brightness."""
         await self._send_command(IRCandlesCode.ON)
         self._attr_is_on = True
+        effect: str | None = kwargs.get(LightServiceArgument.EFFECT)
+        if effect and effect in self._attr_effect_list:
+            await self._send_command(REMOTES[self.remote_model]["light"][effect])
+            self._attr_effect = effect
         self.async_write_ha_state()
 
     async def async_turn_off(self, **kwargs: Any) -> None:
@@ -86,13 +94,15 @@ class IRCandlesDim(IRCandlesLight):
         await super().async_added_to_hass()
         if (state := await self.async_get_last_state()) is not None:
             self._attr_is_on = state.state == STATE_ON
-            if (brightness := state.attributes.get(ATTR_BRIGHTNESS)) is not None:
+            if (
+                brightness := state.attributes.get(LightServiceArgument.BRIGHTNESS)
+            ) is not None:
                 self._attr_brightness = int(brightness)
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         """Turn on or adjust brightness."""
-        if ATTR_BRIGHTNESS_STEP_PCT in kwargs:
-            step_pct: float = kwargs[ATTR_BRIGHTNESS_STEP_PCT]
+        if LightServiceArgument.BRIGHTNESS_STEP_PCT in kwargs:
+            step_pct: float = kwargs[LightServiceArgument.BRIGHTNESS_STEP_PCT]
             if step_pct > 0:
                 await self._send_command(IRCandlesCode.BRIGHTNESS_UP)
                 self._attr_brightness = min(
@@ -105,6 +115,11 @@ class IRCandlesDim(IRCandlesLight):
                 )
         else:
             await self._send_command(IRCandlesCode.ON)
+
+        effect: str | None = kwargs.get(LightServiceArgument.EFFECT)
+        if effect and effect in self._attr_effect_list:
+            await self._send_command(REMOTES[self.remote_model]["light"][effect])
+            self._attr_effect = effect
 
         self._attr_is_on = True
         self.async_write_ha_state()

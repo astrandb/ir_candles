@@ -1,0 +1,57 @@
+{
+  "entity": {
+    "button": {
+      "brightness_up": {
+        "default": "mdi:brightness-7"
+      },
+      "brightness_down": {
+        "default": "mdi:brightness-5"
+      },
+      "flickering": {
+        "default": "mdi:candle"
+      },
+      "flickering_10": {
+        "default": "mdi:candle"
+      },
+      "steady": {
+        "default": "mdi:lightbulb-on-outline"
+      },
+      "steady_10": {
+        "default": "mdi:lightbulb-on-outline"
+      },
+      "timer_2h": {
+        "default": "mdi:timer-outline"
+      },
+      "timer_4h": {
+        "default": "mdi:timer-outline"
+      },
+      "timer_4h_10": {
+        "default": "mdi:timer-outline"
+      },
+      "timer_6h": {
+        "default": "mdi:timer-outline"
+      },
+      "timer_8h": {
+        "default": "mdi:timer-outline"
+      }
+    },
+    "event": {
+      "received_command": {
+        "default": "mdi:remote"
+      }
+    },
+    "light": {
+      "candle": {
+        "default": "mdi:candle",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "flickering": "mdi:candle",
+              "steady": "mdi:lightbulb-on"
+            }
+          }
+        }
+      }
+    }
+  }
+}

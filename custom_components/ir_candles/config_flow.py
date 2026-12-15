@@ -49,7 +49,7 @@ class IRCandlesConfigFlow(ConfigFlow, domain=DOMAIN):
             entity_name = (
                 entry.name or entry.original_name or entity_id if entry else entity_id
             )
-            title = f"IR Candles via {entity_name}"
+            title = f"IR Candles with {REMOTES[remote_model]['name']} via {entity_name}"
 
             return self.async_create_entry(title=title, data=user_input)
 

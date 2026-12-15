@@ -30,59 +30,48 @@ BUTTON_DESCRIPTIONS: tuple[IRCandlesButtonDescription, ...] = (
     IRCandlesButtonDescription(
         key="brightness_up",
         translation_key="brightness_up",
-        icon="mdi:brightness-7",
         dimmable=True,
     ),
     IRCandlesButtonDescription(
         key="brightness_down",
         translation_key="brightness_down",
-        icon="mdi:brightness-5",
         dimmable=True,
     ),
     IRCandlesButtonDescription(
         key="flickering",
         translation_key="flickering",
-        icon="mdi:lightbulb-on-outline",
     ),
     IRCandlesButtonDescription(
         key="flickering_10",
         translation_key="flickering",
-        icon="mdi:lightbulb-on-outline",
     ),
     IRCandlesButtonDescription(
         key="steady",
         translation_key="steady",
-        icon="mdi:lightbulb-outline",
     ),
     IRCandlesButtonDescription(
         key="steady_10",
         translation_key="steady",
-        icon="mdi:lightbulb-outline",
     ),
     IRCandlesButtonDescription(
         key="timer_2h",
         translation_key="timer_2h",
-        icon="mdi:timer-outline",
     ),
     IRCandlesButtonDescription(
         key="timer_4h",
         translation_key="timer_4h",
-        icon="mdi:timer-outline",
     ),
     IRCandlesButtonDescription(
         key="timer_4h_10",
         translation_key="timer_4h",
-        icon="mdi:timer-outline",
     ),
     IRCandlesButtonDescription(
         key="timer_6h",
         translation_key="timer_6h",
-        icon="mdi:timer-outline",
     ),
     IRCandlesButtonDescription(
         key="timer_8h",
         translation_key="timer_8h",
-        icon="mdi:timer-outline",
     ),
 )
 
@@ -115,7 +104,6 @@ class IRCandlesButton(IRCandlesEntity, ButtonEntity):
         """Initialize the button entity."""
         super().__init__(entry, infrared_entity_id, unique_id_suffix=description.key)
         self.entity_description = description
-        self.remote_model = entry.data[CONF_REMOTE_MODEL]
 
     async def async_press(self) -> None:
         """Send the IR command for this button."""

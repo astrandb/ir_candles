@@ -42,6 +42,7 @@ class IRCandlesCode(IntEnum):
 
 REMOTES = {
     "six_buttons": {
+        "name": "6-key remote",
         "address": 0xFF00,
         "buttons": {
             "timer_4h": IRCandlesCode.TIMER_4H,
@@ -53,9 +54,12 @@ REMOTES = {
         "light": {
             "on": IRCandlesCode.ON,
             "off": IRCandlesCode.OFF,
+            "flickering": IRCandlesCode.FLICKERING_10,
+            "steady": IRCandlesCode.STEADY_10,
         },
     },
     "ten_buttons_rusta": {
+        "name": "10-key Rusta remote",
         "address": 0xFF00,
         "buttons": {
             "timer_2h": IRCandlesCode.TIMER_2H,
@@ -71,11 +75,14 @@ REMOTES = {
         "light": {
             "on": IRCandlesCode.ON,
             "off": IRCandlesCode.OFF,
+            "flickering": IRCandlesCode.FLICKERING_10,
+            "steady": IRCandlesCode.STEADY_10,
             "brightness_down": IRCandlesCode.BRIGHTNESS_DOWN,
             "brightness_up": IRCandlesCode.BRIGHTNESS_UP,
         },
     },
     "ten_buttons_b708": {
+        "name": "10-key B708 remote",
         "address": 0xB708,
         "buttons": {
             "timer_2h": IRCandlesCode.TIMER_2H,
@@ -91,6 +98,8 @@ REMOTES = {
         "light": {
             "on": IRCandlesCode.ON,
             "off": IRCandlesCode.OFF,
+            "flickering": IRCandlesCode.FLICKERING_10,
+            "steady": IRCandlesCode.STEADY_10,
             "brightness_down": IRCandlesCode.BRIGHTNESS_DOWN,
             "brightness_up": IRCandlesCode.BRIGHTNESS_UP,
         },
