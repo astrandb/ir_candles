@@ -1,7 +1,7 @@
 """Event platform for IR Candles integration."""
 
 import logging
-from typing import cast, override
+from typing import override
 
 from homeassistant.components.event import EventEntity
 from homeassistant.components.infrared import (
@@ -67,20 +67,25 @@ class LEDIrEventEntity(IRCandlesEntity, InfraredReceiverConsumerEntity, EventEnt
             command_received.command,
             command_received.address,
         )
-        # try:
-        #     command_code = self._codes(command_received.command)
-        # except ValueError:
-        #     return False
 
-        return False
-        expected_command = cast("NECCommand", command_code.to_command())
         if command_received.address != self.ir_address:
             return False
 
-        event_type = command_code.name.lower()
+        all_events: dict[str, int] = {
+            **REMOTES[self.remote_model]["buttons"],
+            "on": REMOTES[self.remote_model]["light"]["on"],
+            "off": REMOTES[self.remote_model]["light"]["off"],
+        }
+
+        event_type: str | None = next(
+            (k for k, v in all_events.items() if v == command_received.command),
+            None,
+        )
+        if event_type is None:
+            return False
 
         _LOGGER.debug(
-            "Received IR command: %s (0x%02X)", event_type, command_received.command
+            "Decoded IR command: %s (0x%02X)", event_type, command_received.command
         )
 
         self._trigger_event(event_type)
