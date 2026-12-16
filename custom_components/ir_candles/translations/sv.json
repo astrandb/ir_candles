@@ -6,10 +6,12 @@
         "description": "Välj IR-sändaren som ska användas för att styra IR Candles.",
         "data": {
           "infrared_entity_id": "IR-sändare",
+          "infrared_receiver_entity_id": "IR-mottagare",
           "remote_model": "Fjärrkontrollmodell"
         },
         "data_description": {
           "infrared_entity_id": "IR-sändarens enhet (t.ex. en BroadLink- eller ESPHome-enhet registrerad med IR-integrationen).",
+          "infrared_receiver_entity_id": "IR-mottagarens enhet (t.ex. en Shelly- eller ESPHome-enhet registrerad med IR-integrationen).",
           "remote_model": "Fjärrkontrollmodellen som ska användas för IR Candles."
         }
       }
@@ -44,6 +46,27 @@
       },
       "timer_8h": {
         "name": "Timer 8H"
+      }
+    },
+    "event": {
+      "received_command": {
+        "name": "Mottaget kommando",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "brightness_down": "Ljusstyrka ner",
+              "brightness_up": "Ljusstyrka upp",
+              "off": "Av",
+              "on": "På",
+              "timer_2h": "Timer 2 h",
+              "timer_4h": "Timer 4 h",
+              "timer_6h": "Timer 6 h",
+              "timer_8h": "Timer 8 h",
+              "flickering": "Fladdrande",
+              "steady": "Stabil"
+            }
+          }
+        }
       }
     },
     "light": {
