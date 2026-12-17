@@ -89,3 +89,70 @@ class IRCandlesConfigFlow(ConfigFlow, domain=DOMAIN):
                 }
             ),
         )
+
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Handle reconfigure flow."""
+        errors: dict[str, str] = {}
+
+        entry = self._get_reconfigure_entry()
+
+        emitter_entity_ids = async_get_emitters(self.hass)
+        receiver_entity_ids = async_get_receivers(self.hass)
+        if not emitter_entity_ids and not receiver_entity_ids:
+            return self.async_abort(reason="no_infrared_entities")
+
+        if user_input is not None:
+            emitter_id = user_input.get(CONF_INFRARED_ENTITY_ID)
+            receiver_id = user_input.get(CONF_INFRARED_RECEIVER_ENTITY_ID)
+            if emitter_id or receiver_id:
+                if emitter_id:
+                    self._async_abort_entries_match(
+                        {
+                            CONF_REMOTE_MODEL: entry.data[CONF_REMOTE_MODEL],
+                            CONF_INFRARED_ENTITY_ID: emitter_id,
+                        }
+                    )
+                if receiver_id:
+                    self._async_abort_entries_match(
+                        {
+                            CONF_REMOTE_MODEL: entry.data[CONF_REMOTE_MODEL],
+                            CONF_INFRARED_RECEIVER_ENTITY_ID: receiver_id,
+                        }
+                    )
+                return self.async_update_reload_and_abort(
+                    entry,
+                    data={
+                        CONF_REMOTE_MODEL: entry.data[CONF_REMOTE_MODEL],
+                        **user_input,
+                    },
+                )
+
+            errors["base"] = "missing_infrared_entity"
+
+        return self.async_show_form(
+            step_id="reconfigure",
+            data_schema=self.add_suggested_values_to_schema(
+                probatio.Schema(
+                    {
+                        probatio.Optional(CONF_INFRARED_ENTITY_ID): EntitySelector(
+                            EntitySelectorConfig(
+                                domain=INFRARED_DOMAIN,
+                                include_entities=emitter_entity_ids,
+                            )
+                        ),
+                        probatio.Optional(
+                            CONF_INFRARED_RECEIVER_ENTITY_ID
+                        ): EntitySelector(
+                            EntitySelectorConfig(
+                                domain=INFRARED_DOMAIN,
+                                include_entities=receiver_entity_ids,
+                            )
+                        ),
+                    }
+                ),
+                entry.data,
+            ),
+            errors=errors,
+        )

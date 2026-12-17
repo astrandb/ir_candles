@@ -1,6 +1,17 @@
 {
   "config": {
     "step": {
+      "reconfigure": {
+        "data": {
+          "infrared_entity_id": "IR-sändare",
+          "infrared_receiver_entity_id": "IR-mottagare"
+        },
+        "data_description": {
+          "infrared_entity_id": "IR-sändarens enhet (t.ex. en BroadLink- eller ESPHome-enhet registrerad med IR-integrationen).",
+          "infrared_receiver_entity_id": "IR-mottagarens enhet (t.ex. en Shelly- eller ESPHome-enhet registrerad med IR-integrationen)."
+        },
+        "title": "Konfigurera om IR Candles"
+      },
       "user": {
         "title": "IR Candles",
         "description": "Välj IR-sändaren som ska användas för att styra IR Candles.",
@@ -18,7 +29,11 @@
     },
     "abort": {
       "already_configured": "Denna IR-sändare är redan konfigurerad för en IR Candles-enhet.",
-      "no_emitters": "Inga IR-sändarentiteter hittades. Se till att en IR-sändare (t.ex. BroadLink, ESPHome) är inställd och registrerad med IR-integrationen först."
+      "no_emitters": "Inga IR-sändarentiteter hittades. Se till att en IR-sändare (t.ex. BroadLink, ESPHome) är inställd och registrerad med IR-integrationen först.",
+      "no_infrared_entities": "Inga IR-enheter hittades. Installera en IR-enhet först."
+    },
+    "error": {
+      "missing_infrared_entity": "Välj en IR-sändare eller mottagare."
     }
   },
   "entity": {
